@@ -1,0 +1,84 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7d1d22"><meta name="robots" content="noindex"><title>دفتر حفظ وتثبيت الأحزاب - Mariam studio</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#efe9df;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:#4a2a22}
+#bar{position:sticky;top:0;z-index:20;display:flex;gap:8px;align-items:center;justify-content:center;padding:8px;background:#7d1d22;color:#fff}
+#bar button{border:0;border-radius:10px;background:#fff;color:#7d1d22;font-size:17px;padding:8px 14px;font-weight:700}
+#bar span{min-width:70px;text-align:center;font-size:16px}
+#wrap{max-width:720px;margin:0 auto}
+#pg{position:relative;width:100%;aspect-ratio:900/1278;background:#fdfcfa}
+#pg img{position:absolute;display:block;pointer-events:none}
+#pg .bg{left:0;top:0;width:100%;height:100%}
+.c{position:absolute;width:5.2%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;background:none;padding:0}
+.c i{position:absolute;left:50%;top:50%;width:64%;height:64%;transform:translate(-50%,-50%) scale(0);border-radius:50%;background:#8a1c24;transition:transform .15s}
+.c.on i{transform:translate(-50%,-50%) scale(1)}
+.f{position:absolute;border:0;background:transparent;font:inherit;color:#3b2a1c;padding:0 4px;direction:rtl;outline:none;width:100%}
+.f:focus{background:rgba(255,248,225,.7)}
+textarea.f{resize:none;overflow:hidden;padding:0 6px}
+#idx{display:none;position:fixed;inset:0;z-index:30;background:#fdfcfa;overflow:auto;padding:12px}
+#idx h3{margin:14px 0 8px;color:#7d1d22}
+.g{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:620px;margin:auto}
+.g button{border:2px solid #b89a5a;border-radius:12px;background:#fff;font-size:18px;padding:10px 0;color:#4a2a22}
+.g button.d{background:#8a1c24;color:#fff;border-color:#8a1c24}
+.g button.p{background:#e9c9c4}
+#idx .x{position:sticky;top:0;float:left;border:0;background:#7d1d22;color:#fff;border-radius:10px;padding:8px 14px;font-size:17px}
+</style></head><body>
+<div id="bar"><button id="nx">التالي ›</button><button id="ix">الفهرس</button><span id="lb"></span><button id="pv">‹ السابق</button></div>
+<div id="wrap"><div id="pg"></div></div>
+<div id="idx"><button class="x" id="cl">إغلاق</button><div style="max-width:620px;margin:auto;clear:both">
+<h3>الأحزاب</h3><div class="g" id="gh"></div><h3>صفحات الدفتر</h3><div class="g" id="go"></div></div></div>
+<script src="data.js"></script><script src="a0.js"></script><script src="a1.js"></script><script src="a2.js"></script><script src="a3.js"></script><script src="a4.js"></script><script src="a5.js"></script><script src="a6.js"></script><script src="a7.js"></script><script src="a8.js"></script><script src="a9.js"></script><script src="a10.js"></script><script src="a11.js"></script><script src="a12.js"></script>
+<script>
+var N=79,S={};try{S=JSON.parse(localStorage.getItem('hz1')||'{}')}catch(e){}
+function save(){try{localStorage.setItem('hz1',JSON.stringify(S))}catch(e){}}
+var cur=parseInt(localStorage.getItem('hzcur')||'1');
+var PGN=document.getElementById('pg');
+function pad(n){return n<10?'0'+n:''+n}
+function fld(x,y,w,h,key,ml){ // percent coords of 900x1278
+  var e=document.createElement(ml?'textarea':'input');e.className='f';
+  e.style.cssText='left:'+(x/9)+'%;top:'+(y/12.78)+'%;width:'+(w/9)+'%;height:'+(h/12.78)+'%;font-size:'+(ml?'':'')+'';
+  e.value=(S['f'+key]||'');e.dataset.k='f'+key;
+  function fs(){var pw=PGN.clientWidth;e.style.fontSize=(pw*(ml?0.034:0.031))+'px';if(ml)e.style.lineHeight=(pw*46/900)+'px'}
+  fs();window.addEventListener('resize',fs);
+  e.oninput=function(){S[e.dataset.k]=e.value;save()};
+  PGN.appendChild(e);return e}
+function line(x1,x2,y,key){fld(x1,y-30,x2-x1,28,key)}
+function render(){
+  PGN.innerHTML='';localStorage.setItem('hzcur',cur);
+  var bg=document.createElement('img');bg.className='bg';
+  if(cur>=4&&cur<=63){
+    bg.src=IMG['p04'];PGN.appendChild(bg);
+    var t=document.createElement('img');t.src=IMG['t'+pad(cur-3)];
+    t.style.cssText='left:'+(TB[0]*100)+'%;top:'+(TB[1]*100)+'%;width:'+(TB[2]*100)+'%;height:'+(TB[3]*100)+'%';PGN.appendChild(t);
+    var h=S['h'+(cur-3)]||[];
+    CIRCLES.forEach(function(c,i){var b=document.createElement('button');b.className='c'+(h.indexOf(i)>=0?' on':'');
+      b.style.left=(c[0]*100)+'%';b.style.top=(c[1]*100)+'%';b.innerHTML='<i></i>';
+      b.onclick=function(){var a=S['h'+(cur-3)]||[],k=a.indexOf(i);if(k>=0)a.splice(k,1);else a.push(i);S['h'+(cur-3)]=a;b.classList.toggle('on');save()};
+      PGN.appendChild(b)});
+    document.getElementById('lb').textContent='الحزب '+(cur-3)+' / 60';
+  }else{
+    bg.src=IMG['p'+pad(cur)];PGN.appendChild(bg);
+    document.getElementById('lb').textContent=cur+' / '+N;
+    if(cur==2){line(218,591,555,'name');line(220,466,663,'start')}
+    if(cur>=64&&cur<=73){var k='w'+cur;line(112,728,476,k+'a');line(112,805,581,k+'b');line(112,805,623,k+'c');
+      line(112,805,726,k+'d');line(112,805,767,k+'e');line(112,805,808,k+'f');line(112,805,911,k+'g');line(112,805,952,k+'h')}
+    if(cur>=74&&cur<=78){fld(100,356,700,660,'k'+cur,true)}
+  }
+  window.scrollTo(0,0)}
+function go(n){cur=Math.max(1,Math.min(N,n));render()}
+document.getElementById('nx').onclick=function(){go(cur+1)};
+document.getElementById('pv').onclick=function(){go(cur-1)};
+document.getElementById('ix').onclick=function(){buildIdx();document.getElementById('idx').style.display='block'};
+document.getElementById('cl').onclick=function(){document.getElementById('idx').style.display='none'};
+function buildIdx(){
+  var gh=document.getElementById('gh');gh.innerHTML='';
+  for(var i=1;i<=60;i++)(function(i){var n=(S['h'+i]||[]).length,b=document.createElement('button');b.textContent=i;
+    b.className=n>=247?'d':(n>0?'p':'');b.onclick=function(){go(i+3);document.getElementById('idx').style.display='none'};gh.appendChild(b)})(i);
+  var go_=document.getElementById('go');go_.innerHTML='';
+  [[1,'الغلاف'],[2,'بيانات الدفتر'],[3,'خريطة السور']].concat([64,65,66,67,68,69,70,71,72,73].map(function(p,i){return [p,'وقفات '+(i+1)]})).concat([74,75,76,77,78].map(function(p,i){return [p,'خواطر '+(i+1)]})).forEach(function(x){
+    var b=document.createElement('button');b.textContent=x[1];b.style.fontSize='15px';b.onclick=function(){go(x[0]);document.getElementById('idx').style.display='none'};go_.appendChild(b)});
+}
+render();
+</script></body></html>
